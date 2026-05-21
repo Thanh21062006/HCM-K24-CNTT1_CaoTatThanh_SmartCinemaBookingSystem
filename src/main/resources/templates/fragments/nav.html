@@ -1,0 +1,13 @@
+<nav class="topbar" th:fragment="nav">
+    <a class="brand" th:href="@{/}">Smart Cinema</a>
+    <div class="nav">
+        <a th:href="@{/}">Lịch chiếu</a>
+        <a th:if="${session.currentUser != null}" th:href="@{/profile}">Hồ sơ</a>
+        <a th:if="${session.currentUser != null and session.currentUser.role().name() == 'CUSTOMER'}" th:href="@{/customer/history}">Vé đã mua</a>
+        <a th:if="${session.currentUser != null and session.currentUser.role().name() == 'STAFF'}" th:href="@{/staff}">Tra cứu vé</a>
+        <a th:if="${session.currentUser != null and session.currentUser.role().name() == 'ADMIN'}" th:href="@{/admin}">Admin</a>
+        <a th:if="${session.currentUser == null}" th:href="@{/login}">Đăng nhập</a>
+        <a th:if="${session.currentUser == null}" th:href="@{/register}">Đăng ký</a>
+        <a th:if="${session.currentUser != null}" th:href="@{/logout}">Đăng xuất</a>
+    </div>
+</nav>

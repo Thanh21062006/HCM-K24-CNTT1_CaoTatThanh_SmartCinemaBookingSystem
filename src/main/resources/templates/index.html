@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Cinema</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <section class="hero">
+        <div>
+            <h1>Smart Cinema Booking</h1>
+            <p>Chọn suất chiếu, giữ ghế theo thời gian thực và xem lại hóa đơn đầy đủ sau khi thanh toán.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80" alt="Cinema">
+    </section>
+    <div class="row between"><h2>Suất chiếu đang mở bán</h2></div>
+    <div class="grid">
+        <article class="card" th:each="s : ${showtimes}">
+            <img class="poster" th:src="${s.movie.poster ?: 'https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?auto=format&fit=crop&w=900&q=80'}" alt="">
+            <div class="card-body">
+                <h3 th:text="${s.movie.title}">Tên phim</h3>
+                <p class="muted" th:text="${s.movie.description}">Mô tả</p>
+                <p><span class="badge" th:text="${s.room.name}">Phòng</span> <span th:text="${#temporals.format(s.startTime, 'dd/MM/yyyy HH:mm')}"></span></p>
+                <p><strong th:text="${#numbers.formatDecimal(s.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">90000 đ</strong></p>
+                <a class="btn" th:href="@{/booking/{id}(id=${s.id})}" th:text="${s.status.name() == 'SOLD_OUT' ? 'Hết vé' : 'Chọn ghế'}">Chọn ghế</a>
+            </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

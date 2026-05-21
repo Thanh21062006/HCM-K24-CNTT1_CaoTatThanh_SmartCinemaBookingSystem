@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tra cứu vé</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <form class="form" th:action="@{/staff}" method="get">
+        <h2>Tra cứu mã đơn hàng</h2>
+        <label>Mã đơn</label><input name="code" th:value="${code}" placeholder="SCB...">
+        <button class="btn" style="margin-top:16px" type="submit">Tra cứu</button>
+    </form>
+    <div class="card" style="margin-top:18px" th:if="${code != null and booking == null}"><div class="card-body">Không tìm thấy đơn hàng.</div></div>
+    <div class="card" style="margin-top:18px" th:if="${booking != null}"><div class="card-body">
+        <h3 th:text="${booking.bookingCode}">Mã đơn</h3>
+        <p><strong>Khách:</strong> <span th:text="${booking.user.profile != null ? booking.user.profile.fullName : booking.user.username}"></span></p>
+        <p><strong>Phim:</strong> <span th:text="${booking.showtime.movie.title}"></span></p>
+        <p><strong>Suất:</strong> <span th:text="${booking.showtime.room.name}"></span> - <span th:text="${#temporals.format(booking.showtime.startTime, 'dd/MM/yyyy HH:mm')}"></span></p>
+        <p><strong>Ghế:</strong> <span th:each="t,iter : ${booking.tickets}" th:text="${t.seat.seatName + (iter.last ? '' : ', ')}"></span></p>
+        <p><strong>Tổng tiền:</strong> <span th:text="${#numbers.formatDecimal(booking.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span></p>
+        <p><span class="badge" th:text="${booking.bookingStatus}"></span> <span class="badge" th:text="${booking.paymentStatus}"></span></p>
+        <button class="btn secondary" onclick="window.print()">In vé giấy</button>
+    </div></div>
+</main>
+</body>
+</html>

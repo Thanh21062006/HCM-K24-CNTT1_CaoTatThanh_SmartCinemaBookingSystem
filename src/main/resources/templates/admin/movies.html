@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phim</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="row between"><h2>Quản lý phim</h2><a class="btn" th:href="@{/admin/movies/new}">Thêm phim</a></div>
+    <div class="alert" th:if="${message}" th:text="${message}"></div>
+    <table><thead><tr><th>Phim</th><th>Thời lượng</th><th>Thể loại</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+    <tr th:each="m : ${movies}">
+        <td><strong th:text="${m.title}"></strong><br><span class="muted" th:text="${m.language}"></span></td>
+        <td th:text="${m.duration + ' phút'}"></td>
+        <td><span th:each="g,iter : ${m.genres}" th:text="${g.name + (iter.last ? '' : ', ')}"></span></td>
+        <td><span class="badge" th:text="${m.status}"></span></td>
+        <td class="row"><a class="btn secondary" th:href="@{/admin/movies/{id}/edit(id=${m.id})}">Sửa</a><form th:action="@{/admin/movies/{id}/delete(id=${m.id})}" method="post"><button class="btn danger" type="submit">Xóa</button></form></td>
+    </tr>
+    </tbody></table>
+</main>
+</body>
+</html>

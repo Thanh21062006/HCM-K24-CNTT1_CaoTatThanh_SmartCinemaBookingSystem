@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lịch sử mua vé</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <h2>Lịch sử mua vé</h2>
+    <div class="alert" th:if="${param.success}">Đặt vé thành công. Mã đơn: <strong th:text="${param.success}"></strong></div>
+    <div class="alert" th:if="${message}" th:text="${message}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <table>
+        <thead><tr><th>Mã đơn</th><th>Phim</th><th>Suất chiếu</th><th>Ghế</th><th>Tổng tiền</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="b : ${bookings}">
+            <td th:text="${b.bookingCode}"></td>
+            <td th:text="${b.showtime.movie.title}"></td>
+            <td><span th:text="${b.showtime.room.name}"></span><br><span th:text="${#temporals.format(b.showtime.startTime, 'dd/MM/yyyy HH:mm')}"></span></td>
+            <td><span th:each="t,iter : ${b.tickets}" th:text="${t.seat.seatName + (iter.last ? '' : ', ')}"></span></td>
+            <td th:text="${#numbers.formatDecimal(b.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            <td><span class="badge" th:text="${b.bookingStatus}"></span></td>
+            <td>
+                <form th:if="${b.bookingStatus.name() != 'CANCELLED'}" th:action="@{/customer/bookings/{id}/cancel(id=${b.id})}" method="post">
+                    <button class="btn danger" type="submit">Hủy vé</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

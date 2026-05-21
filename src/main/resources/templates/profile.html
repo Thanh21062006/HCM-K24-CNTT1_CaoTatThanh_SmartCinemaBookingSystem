@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hồ sơ</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <form class="form" th:action="@{/profile}" th:object="${profileRequest}" method="post">
+        <h2>Hồ sơ cá nhân</h2>
+        <div class="alert" th:if="${param.saved}">Đã lưu hồ sơ.</div>
+        <p class="muted"><strong th:text="${user.username}"></strong> - <span th:text="${user.role}"></span> - <span th:text="${user.email}"></span></p>
+        <label>Họ tên</label><input th:field="*{fullName}">
+        <label>Số điện thoại</label><input th:field="*{phone}">
+        <label>Địa chỉ</label><input th:field="*{address}">
+        <label>Avatar URL</label><input th:field="*{avatar}">
+        <button class="btn" style="margin-top:16px" type="submit">Lưu hồ sơ</button>
+    </form>
+</main>
+</body>
+</html>

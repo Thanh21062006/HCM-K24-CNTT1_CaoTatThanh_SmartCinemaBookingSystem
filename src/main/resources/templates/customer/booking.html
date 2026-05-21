@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chọn ghế</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="card"><div class="card-body">
+        <h2 th:text="${showtime.movie.title}">Tên phim</h2>
+        <p class="muted"><span th:text="${showtime.room.name}"></span> - <span th:text="${#temporals.format(showtime.startTime, 'dd/MM/yyyy HH:mm')}"></span></p>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+        <div class="alert error" th:if="${showtime.status.name() == 'SOLD_OUT'}">Hết vé. Bạn vẫn có thể xem sơ đồ ghế.</div>
+        <form th:action="@{/booking/{id}(id=${showtime.id})}" th:object="${bookingRequest}" method="post">
+            <div class="seat-grid">
+                <label class="seat" th:each="seat : ${seats}" th:classappend="${bookedSeatIds.contains(seat.id)} ? ' booked'">
+                    <input type="checkbox" name="seatIds" th:value="${seat.id}" th:disabled="${bookedSeatIds.contains(seat.id) or showtime.status.name() == 'SOLD_OUT'}">
+                    <span th:text="${seat.seatName}">A1</span>
+                </label>
+            </div>
+            <p><strong>Giá vé:</strong> <span th:text="${#numbers.formatDecimal(showtime.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span></p>
+            <button class="btn" type="submit" th:disabled="${showtime.status.name() == 'SOLD_OUT'}">Xác nhận thanh toán</button>
+            <a class="btn secondary" th:href="@{/}">Quay lại</a>
+        </form>
+    </div></div>
+</main>
+</body>
+</html>

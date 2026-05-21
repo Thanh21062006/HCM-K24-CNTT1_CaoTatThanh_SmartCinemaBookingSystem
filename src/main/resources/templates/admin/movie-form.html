@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lưu phim</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <form class="form wide" th:action="@{/admin/movies}" th:object="${movieForm}" method="post">
+        <h2>Lưu thông tin phim</h2><input type="hidden" th:field="*{id}">
+        <label>Tên phim</label><input th:field="*{title}">
+        <label>Mô tả</label><textarea th:field="*{description}"></textarea>
+        <div class="grid"><div><label>Thời lượng phút</label><input type="number" th:field="*{duration}"></div><div><label>Ngày phát hành</label><input type="date" th:field="*{releaseDate}"></div></div>
+        <label>Poster URL</label><input th:field="*{poster}">
+        <label>Trailer URL</label><input th:field="*{trailerUrl}">
+        <div class="grid"><div><label>Ngôn ngữ</label><input th:field="*{language}"></div><div><label>Độ tuổi</label><input th:field="*{ageRating}"></div><div><label>Trạng thái</label><select th:field="*{status}"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option></select></div></div>
+        <label>Thể loại</label><div class="row"><label class="row" th:each="g : ${genres}"><input style="width:auto" type="checkbox" th:field="*{genreIds}" th:value="${g.id}"><span th:text="${g.name}"></span></label></div>
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit">Lưu</button><a class="btn secondary" th:href="@{/admin/movies}">Hủy</a></div>
+    </form>
+</main>
+</body>
+</html>

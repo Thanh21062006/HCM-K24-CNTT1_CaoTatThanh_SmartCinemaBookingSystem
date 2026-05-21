@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lưu suất chiếu</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <form class="form" th:action="@{/admin/showtimes}" th:object="${showtimeForm}" method="post">
+        <h2>Lưu suất chiếu</h2><div class="alert error" th:if="${error}" th:text="${error}"></div><input type="hidden" th:field="*{id}">
+        <label>Phim</label><select th:field="*{movieId}"><option th:each="m : ${movies}" th:value="${m.id}" th:text="${m.title + ' (' + m.duration + ' phút)'}"></option></select>
+        <label>Phòng</label><select th:field="*{roomId}"><option th:each="r : ${rooms}" th:value="${r.id}" th:text="${r.name + ' - ' + r.totalSeats + ' ghế'}"></option></select>
+        <label>Giờ bắt đầu</label><input type="datetime-local" th:field="*{startTime}">
+        <label>Giá vé</label><input type="number" th:field="*{price}">
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit">Lưu</button><a class="btn secondary" th:href="@{/admin/showtimes}">Hủy</a></div>
+    </form>
+</main>
+</body>
+</html>
